@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STREAMHUB</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #071426;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #0c1e35;
+      padding: 22px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #38aaff;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .hero {
+      padding: 65px 35px;
+      background: linear-gradient(90deg, #102d50, #071426);
+    }
+
+    .hero h1 {
+      font-size: 42px;
+    }
+
+    .hero p {
+      color: #c4d5e8;
+    }
+
+    .search {
+      padding: 12px;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 15px;
+    }
+
+    main {
+      padding: 25px 35px;
+    }
+
+    .movies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+
+    .movie {
+      background: #10243d;
+      border-radius: 10px;
+      overflow: hidden;
+      padding-bottom: 15px;
+    }
+
+    .poster {
+      height: 190px;
+      background: linear-gradient(135deg, #1765a5, #101c35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+    }
+
+    .movie h3,
+    .movie p {
+      margin: 12px;
+    }
+
+    .movie p {
+      color: #b6c8dc;
+      font-size: 13px;
+    }
+
+    .movie a {
+      display: inline-block;
+      margin: 0 12px;
+      padding: 9px 13px;
+      background: #168de0;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9eb4cc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">STREAMHUB</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#netflix">Netflix</a>
+      <a href="#prime">Prime Video</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Alles op één plek.</h1>
+    <p>Ontdek films en series van Netflix en Prime Video.</p>
+    <input class="search" type="search"
+      placeholder="Zoek een film of serie...">
+  </section>
+
+  <main>
+    <h2 id="prime">Prime Video</h2>
+
+    <div class="movies">
+      <article class="movie">
+        <div class="poster">🎬</div>
+        <h3>Film 1</h3>
+        <p>Een film om te ontdekken.</p>
+        <a href="https://www.primevideo.com/"
+           target="_blank" rel="noopener">Bekijk op Prime</a>
+      </article>
+
+      <article class="movie">
+        <div class="poster">🍿</div>
+        <h3>Film 2</h3>
+        <p>Een serie om te ontdekken.</p>
+        <a href="https://www.primevideo.com/"
+           target="_blank" rel="noopener">Bekijk op Prime</a>
+      </article>
+    </div>
+
+    <h2 id="netflix">Netflix</h2>
+
+    <div class="movies">
+      <article class="movie">
+        <div class="poster">🎥</div>
+        <h3>Film 3</h3>
+        <p>Een film om te ontdekken.</p>
+        <a href="https://www.netflix.com/"
+           target="_blank" rel="noopener">Bekijk op Netflix</a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    STREAMHUB © 2026
+  </footer>
+
+</body>
+</html>
