@@ -2,175 +2,246 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STREAMHUB</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEHY</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      background: #071426;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+body {
+  margin: 0;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-    header {
-      background: #0c1e35;
-      padding: 22px 35px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
+header {
+  background: #0c1e35;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    .logo {
-      color: #38aaff;
-      font-size: 30px;
-      font-weight: bold;
-    }
+.logo {
+  color: #38aaff;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
 
-    .hero {
-      padding: 65px 35px;
-      background: linear-gradient(90deg, #102d50, #071426);
-    }
+.hero {
+  padding: 65px 6%;
+  background: linear-gradient(110deg, #123d68, #071426);
+}
 
-    .hero h1 {
-      font-size: 42px;
-    }
+.hero h1 { font-size: 45px; margin-bottom: 10px; }
 
-    .hero p {
-      color: #c4d5e8;
-    }
+.hero p { color: #c4d5e8; }
 
-    .search {
-      padding: 12px;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 6px;
-      border: none;
-      margin-top: 15px;
-    }
+.search {
+  width: 100%;
+  max-width: 450px;
+  padding: 15px;
+  margin-top: 20px;
+  border: 1px solid #315477;
+  border-radius: 8px;
+  background: #10243d;
+  color: white;
+  font-size: 16px;
+}
 
-    main {
-      padding: 25px 35px;
-    }
+main { padding: 30px 6%; }
 
-    .movies {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 20px;
-    }
+h2 { margin-top: 35px; }
 
-    .movie {
-      background: #10243d;
-      border-radius: 10px;
-      overflow: hidden;
-      padding-bottom: 15px;
-    }
+.movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
 
-    .poster {
-      height: 190px;
-      background: linear-gradient(135deg, #1765a5, #101c35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 45px;
-    }
+.movie {
+  background: #10243d;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 16px;
+  transition: transform 0.2s;
+}
 
-    .movie h3,
-    .movie p {
-      margin: 12px;
-    }
+.movie:hover { transform: translateY(-5px); }
 
-    .movie p {
-      color: #b6c8dc;
-      font-size: 13px;
-    }
+.poster {
+  height: 190px;
+  background: linear-gradient(135deg, #1765a5, #101c35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+}
 
-    .movie a {
-      display: inline-block;
-      margin: 0 12px;
-      padding: 9px 13px;
-      background: #168de0;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-    }
+.movie h3, .movie p { margin: 12px; }
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #9eb4cc;
-    }
-  </style>
+.movie p {
+  color: #b6c8dc;
+  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #174d79;
+  font-size: 12px;
+}
+
+.movie button {
+  margin: 12px 5px 0 12px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #168de0;
+  color: white;
+  cursor: pointer;
+}
+
+.movie button.favorite {
+  background: #263d58;
+}
+
+.empty {
+  color: #b6c8dc;
+  padding: 20px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9eb4cc;
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">STREAMHUB</div>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#netflix">Netflix</a>
-      <a href="#prime">Prime Video</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">LEHY</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#prime">Prime Video</a>
+    <a href="#netflix">Netflix</a>
+    <a href="#favorieten">Favorieten</a>
+  </nav>
+</header>
 
-  <section class="hero">
-    <h1>Alles op één plek.</h1>
-    <p>Ontdek films en series van Netflix en Prime Video.</p>
-    <input class="search" type="search"
-      placeholder="Zoek een film of serie...">
-  </section>
+<section class="hero">
+  <h1>Welkom bij LEHY.</h1>
+  <p>Jouw films en series. Alles overzichtelijk op één plek.</p>
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Zoek een film of serie..."
+  >
+</section>
 
-  <main>
-    <h2 id="prime">Prime Video</h2>
+<main>
 
-    <div class="movies">
-      <article class="movie">
-        <div class="poster">🎬</div>
-        <h3>Film 1</h3>
-        <p>Een film om te ontdekken.</p>
-        <a href="https://www.primevideo.com/"
-           target="_blank" rel="noopener">Bekijk op Prime</a>
-      </article>
+<h2 id="prime">Prime Video</h2>
+<div class="movies">
+  <article class="movie" data-name="Prime voorbeeld 1">
+    <div class="poster">🎬</div>
+    <h3>Prime voorbeeld 1</h3>
+    <p>Voeg hier je favoriete Prime-film toe.</p>
+    <span class="tag">Prime Video</span>
+    <br>
+    <button onclick="openPrime()">Open Prime Video</button>
+    <button class="favorite" onclick="toggleFavorite(this)">♡ Favoriet</button>
+  </article>
 
-      <article class="movie">
-        <div class="poster">🍿</div>
-        <h3>Film 2</h3>
-        <p>Een serie om te ontdekken.</p>
-        <a href="https://www.primevideo.com/"
-           target="_blank" rel="noopener">Bekijk op Prime</a>
-      </article>
-    </div>
+  <article class="movie" data-name="Prime voorbeeld 2">
+    <div class="poster">🍿</div>
+    <h3>Prime voorbeeld 2</h3>
+    <p>Voeg hier een andere film of serie toe.</p>
+    <span class="tag">Prime Video</span>
+    <br>
+    <button onclick="openPrime()">Open Prime Video</button>
+    <button class="favorite" onclick="toggleFavorite(this)">♡ Favoriet</button>
+  </article>
+</div>
 
-    <h2 id="netflix">Netflix</h2>
+<h2 id="netflix">Netflix</h2>
+<div class="movies">
+  <article class="movie" data-name="Netflix voorbeeld 1">
+    <div class="poster">🎥</div>
+    <h3>Netflix voorbeeld 1</h3>
+    <p>Voeg hier je favoriete Netflix-film toe.</p>
+    <span class="tag">Netflix</span>
+    <br>
+    <button onclick="openNetflix()">Open Netflix</button>
+    <button class="favorite" onclick="toggleFavorite(this)">♡ Favoriet</button>
+  </article>
+</div>
 
-    <div class="movies">
-      <article class="movie">
-        <div class="poster">🎥</div>
-        <h3>Film 3</h3>
-        <p>Een film om te ontdekken.</p>
-        <a href="https://www.netflix.com/"
-           target="_blank" rel="noopener">Bekijk op Netflix</a>
-      </article>
-    </div>
-  </main>
+<h2 id="favorieten">Mijn favorieten</h2>
+<div class="movies" id="favorites"></div>
 
-  <footer>
-    STREAMHUB © 2026
-  </footer>
+</main>
+
+<footer>
+  LEHY © 2026
+</footer>
+
+<script>
+function openPrime() {
+  window.open("https://www.primevideo.com/", "_blank");
+}
+
+function openNetflix() {
+  window.open("https://www.netflix.com/", "_blank");
+}
+
+document.getElementById("search").addEventListener("input", function() {
+  const search = this.value.toLowerCase();
+
+  document.querySelectorAll(".movie").forEach(movie => {
+    movie.style.display =
+      movie.dataset.name.toLowerCase().includes(search)
+      ? ""
+      : "none";
+  });
+});
+
+function toggleFavorite(button) {
+  const movie = button.closest(".movie");
+  const favorites = document.getElementById("favorites");
+  const name = movie.dataset.name;
+
+  if (button.dataset.saved === "yes") {
+    button.dataset.saved = "no";
+    button.textContent = "♡ Favoriet";
+    const old = favorites.querySelector('[data-name="' + name + '"]');
+    if (old) old.remove();
+  } else {
+    button.dataset.saved = "yes";
+    button.textContent = "♥ Favoriet";
+
+    const copy = movie.cloneNode(true);
+    copy.querySelectorAll("button").forEach(btn => btn.remove());
+    favorites.appendChild(copy);
+  }
+}
+</script>
 
 </body>
 </html>
